@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshd-authlog-triage"
+version = "0.1.0"
+description = "Turn sshd auth.log lines into ATT&CK-mapped brute-force, password-spray and compromise alerts."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Akshaya Suresh" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+authlog-triage = "authlog_triage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
